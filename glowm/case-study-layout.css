@@ -3,7 +3,7 @@
 :root {
   --paper: #f7f6f3;
   --ink: #151515;
-  --muted: #62625d;
+  --muted: #3d3d39;
   --body: var(--muted);
   --navy: #102b63;
   --blue: var(--navy);
