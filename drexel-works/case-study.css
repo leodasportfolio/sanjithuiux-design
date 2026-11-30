@@ -63,7 +63,7 @@ h2 { font-size: clamp(28px, 2.8vw, 40px); line-height: 1.2; font-weight: 800; }
 .reading-guide-content p { color: var(--muted); font-size: 17px; line-height: 1.55; }
 .reading-guide-content a { white-space: normal; font-size: 15px; }
 .evidence-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-block: 24px; }
-.evidence-placeholder { display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; max-height: 220px; border: 1px dashed #b6bcc7; border-radius: var(--radius-medium); color: #767972; background: #efefeb; }
+.evidence-placeholder { display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; max-height: 220px; border: 1px dashed #b6bcc7; border-radius: var(--radius-medium); color: #4f524c; background: #efefeb; }
 .evidence-placeholder span { font-size: 15px; }
 .evidence-grid figcaption { margin-top: 10px; color: var(--muted); font-size: 16px; }
 .findings-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin-top: 24px; }
