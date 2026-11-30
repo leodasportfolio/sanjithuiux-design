@@ -47,7 +47,7 @@ h1 { font-size: 41px; font-weight: 800; line-height: 1.16; letter-spacing: -.035
 
 /* Section label: 24px line, 12px gap, 12px bold text */
 .eyebrow { display: flex; align-items: center; gap: 12px; color: var(--grey); font-size: 12px; font-weight: 700; letter-spacing: .06em; line-height: 16px; text-transform: uppercase; }
-.eyebrow::before { content: ""; width: 24px; height: 1px; background: var(--grey); }
+.eyebrow::before { content: ""; width: 24px; height: 1px; background: #62625d; }
 h2 { font-size: 28px; font-weight: 800; line-height: 1.2; letter-spacing: -.03em; }
 .body { color: var(--grey); font-size: 17px; line-height: 1.6; }
 
