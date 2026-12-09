@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-hero="fun">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,10 +9,12 @@
   <title>Sanjith | Product Designer</title>
   <script>
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-    // Pick fun or normal mode before the page paints. Fun is the default; a saved
-    // choice wins; reduced-motion visitors start in normal.
+    // Back from a case study: nothing shows until stack.js (or script.js) has put the page on the stack.
+    try { if (window.sessionStorage.getItem('stack-from') || /\/(brandroom|glowm|drexel-works)\//.test(document.referrer)) document.documentElement.style.visibility = 'hidden'; } catch (error) { /* storage is optional */ }
+    // Pick fun or normal mode before the page paints. Normal is the default; a saved
+    // choice wins.
     (function () {
-      var mode = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'normal' : 'fun';
+      var mode = 'normal';
       try {
         var saved = window.localStorage.getItem('hero-mode');
         if (saved === 'fun' || saved === 'normal') mode = saved;
@@ -21,10 +23,11 @@
     })();
   </script>
   <link rel="preload" href="assets/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261114-order">
-  <link rel="stylesheet" href="hero-play.css?v=20261114-foot">
+  <link rel="stylesheet" href="styles.css?v=20261126-wrap">
+  <link rel="stylesheet" href="hero-play.css?v=20261126-wrap">
   <link rel="stylesheet" href="reel.css?v=20261110-still">
-  <link rel="stylesheet" href="wide.css?v=20261111-shadow3">
+  <link rel="stylesheet" href="wide.css?v=20261119-hero">
+  <link rel="stylesheet" href="stack.css?v=20261120-stack157">
   <link rel="stylesheet" href="/assets/site-analytics.css?v=20261028-cookieless">
   <script src="/assets/site-analytics.js?v=20261029-resume" defer></script>
 </head>
@@ -102,7 +105,7 @@
           </span>
           <span>I’m <span class="name-select"><span class="name-word">Sanjith!</span><span class="name-box" aria-hidden="true"><i class="tl"></i><i class="tc"></i><i class="tr"></i><i class="ml"></i><i class="mr"></i><i class="bl"></i><i class="bc"></i><i class="br"></i><b class="size-tag"></b></span></span></span>
         </h1>
-        <p>I’m a product designer creating people-centered experiences that fit daily life and make information easier to find, understand, and use. I turn complex needs into clear, intuitive products that feel natural from the first interaction.</p>
+        <p>I’m a product designer who enjoys understanding how things work, why people use them, and how they could work better. My background in engineering shapes how I think, while motion design shapes how I create.</p>
       </div>
     </section>
 
@@ -196,18 +199,18 @@
     <section id="about-me" class="about page-panel" aria-labelledby="about-title">
       <div class="about-inner">
         <div class="about-intro reveal">
-          <div class="about-copy">
-            <h2 id="about-title">About Me</h2>
-            <p>I’m Sanjith, a product designer focused on understanding how people think, move through tasks, and use technology in everyday life. I turn those insights into clear flows, thoughtful interactions, and digital products that feel natural to use.</p>
-          </div>
           <picture class="about-photo">
             <img src="assets/sanjith-about-coffee-illustration.jpg" alt="Cartoon Sanjith offering a coffee, with a softly sketched workspace behind him">
           </picture>
+          <div class="about-copy">
+            <h2 id="about-title">About Me</h2>
+            <p>My journey from Computer Science Engineering to Human-Computer Interaction shaped how I approach product design, combining technical thinking with human understanding.</p>
+          </div>
         </div>
 
         <div class="about-more reveal">
-          <p>I enjoy working through complex problems, asking the right questions, and shaping ideas from early research into polished experiences. My goal is to make useful information easy to find and every interaction easy to understand.</p>
-          <p>I’m always learning and refining my craft. I’m excited to collaborate with people who care about building practical, inclusive products that become a helpful part of daily life.</p>
+          <p>I go beyond design execution by questioning assumptions, identifying opportunities, and shaping product decisions. Across my projects, I take ownership from problem discovery to design validation, working with stakeholders and developers to balance user needs, business goals, and technical feasibility.</p>
+          <p>I also bring motion graphics into my design practice, using movement to guide attention, communicate feedback, and make digital interactions more meaningful.</p>
         </div>
       </div>
     </section>
@@ -258,8 +261,9 @@
     </div>
   </div>
 
-  <script src="script.js?v=20261114-foot"></script>
-  <script src="hero-play.js?v=20261116-resize"></script>
+  <script src="script.js?v=20261124-nofade"></script>
+  <script src="hero-play.js?v=20261120-stack157"></script>
   <script src="reel.js?v=20261110-still"></script>
+  <script src="stack.js?v=20261120-stack157"></script>
 </body>
 </html>

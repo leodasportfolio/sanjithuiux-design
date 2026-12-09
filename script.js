@@ -2,9 +2,18 @@ const menuButton = document.querySelector('.menu-button');
 const siteNav = document.querySelector('.site-nav');
 
 // A fresh opening starts with the introduction, not a restored section position.
-// In-page navigation still works normally after the page has opened.
-window.addEventListener('pageshow', () => {
-  const sectionHashes = ['', '#home', '#case-studies', '#about-me'];
+// Coming back from a case study keeps its place (the browser's restored page, or the
+// #case-studies link on those pages). In-page navigation still works normally after the page has opened.
+window.addEventListener('pageshow', (event) => {
+  document.documentElement.style.visibility = ''; // (hidden by index.html on the way back from a case study)
+  if (event.persisted) return;
+  let fromCaseStudy = /\/(brandroom|glowm|drexel-works)\//.test(document.referrer);
+  try { fromCaseStudy = fromCaseStudy || !!window.sessionStorage.getItem('stack-from'); } catch (error) { /* storage is optional */ } // (the browser's back button: stack.js's note, since the referrer is stale)
+  if (!window.location.hash && fromCaseStudy) {
+    document.getElementById('case-studies').scrollIntoView({ behavior: 'instant' }); // (the browser's own jump is lost under the opening)
+    return;
+  }
+  const sectionHashes = ['', '#home', '#about-me'];
   if (!sectionHashes.includes(window.location.hash)) return;
   if (window.location.hash) {
     window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
@@ -170,7 +179,28 @@ window.addEventListener('scroll', () => {
   headerQueued = true;
   window.requestAnimationFrame(() => { headerQueued = false; updateSelected(); });
 }, { passive: true });
-window.addEventListener('resize', placeIndicator);
+// Resizing the window: the pill keeps to its link in the same frame (a ResizeObserver runs
+// after layout, before paint), with no slide or stretch trailing behind it.
+const snapIndicator = () => {
+  navIndicator.classList.add('is-jumping');
+  placeIndicator();
+  void navIndicator.offsetWidth;
+  navIndicator.classList.remove('is-jumping');
+};
+let lastWide = window.innerWidth;
+if ('ResizeObserver' in window) {
+  const resized = new ResizeObserver(() => { if (window.innerWidth !== lastWide) { lastWide = window.innerWidth; snapIndicator(); } });
+  [siteNav, ...siteNav.querySelectorAll('a')].forEach((el) => resized.observe(el));
+}
+// While the window is being resized the nav does not animate at all: no menu sliding in or out
+// as it crosses the phone width, no pill easing after its link.
+let resizingTimer = 0;
+window.addEventListener('resize', () => {
+  document.documentElement.classList.add('is-resizing');
+  window.clearTimeout(resizingTimer);
+  resizingTimer = window.setTimeout(() => document.documentElement.classList.remove('is-resizing'), 250);
+  snapIndicator();
+});
 menuButton.addEventListener('click', placeIndicator);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeIndicator);
 // In Normal mode the Motion Graphics videos sit inside the case-study grid, so the nav shows
@@ -206,7 +236,7 @@ updateSelected();
 // The staged pieces keep moving for a moment after the wheel stops, so the pill is also
 // checked a few times a second; it costs four measurements.
 window.setInterval(() => { if (!document.hidden) updateSelected(); }, 120);
-window.requestAnimationFrame(() => navIndicator.classList.add('is-ready'));
+window.requestAnimationFrame(() => window.requestAnimationFrame(() => navIndicator.classList.add('is-ready'))); // (a frame later: a page opened on the stack places the pill at once, no slide from Home)
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const revealItems = document.querySelectorAll('.reveal');
@@ -214,6 +244,7 @@ const revealItems = document.querySelectorAll('.reveal');
 if (reduceMotion || !('IntersectionObserver' in window)) {
   revealItems.forEach((item) => item.classList.add('is-visible'));
 } else {
+  // Fun mode only: each piece fades in once. Normal mode shows everything as it is (styles.css).
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
@@ -221,7 +252,6 @@ if (reduceMotion || !('IntersectionObserver' in window)) {
       observer.unobserve(entry.target);
     });
   }, { threshold: 0.12, rootMargin: '0px 0px -40px' });
-
   revealItems.forEach((item) => observer.observe(item));
 }
 
