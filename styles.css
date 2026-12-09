@@ -340,8 +340,12 @@ button { font: inherit; }
 
 .about-inner { width: min(100%, 852px); margin-inline: auto; }
 
-/* The photo floats right, so the copy below wraps around it: no empty gap under the intro. */
-.about-intro { display: block; }
+.about-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 524px) 300px;
+  gap: 38px;
+  align-items: start;
+}
 
 .about h2 {
   margin: 0 0 14px;
@@ -360,8 +364,7 @@ button { font: inherit; }
 .about-photo {
   width: 300px;
   height: 300px;
-  float: right;
-  margin: -8px 0 24px 38px;
+  margin-top: -8px;
   display: block;
   overflow: hidden;
   border: 2px solid rgba(255,255,255,.9);
@@ -426,26 +429,13 @@ button { font: inherit; }
 .contact .reveal { transform: translateY(28px); transition-duration: 1.2s, 1.2s; }
 .contact-grid.reveal { transition-delay: .25s; }
 .copyright.reveal { transition-delay: .5s; }
-/* Normal mode: no fades. Everything is simply there. */
-html:not([data-mode="fun"]) .reveal { opacity: 1; transform: none; transition: none; }
 
 :focus-visible { outline: 2px solid #366b74; outline-offset: 4px; }
-
-/* Between phone and wide screens: no link breaks onto two lines, and resizing the window
-   changes the bar gradually, with no jumps (it meets the wide screens' 940px bar at 1100px
-   and the tighter links below at 900px). */
-@media (min-width: 701px) and (max-width: 1100px) {
-  .site-header { left: max(20px, min(80px, calc((100vw - 780px) / 2))); right: max(20px, min(80px, calc((100vw - 780px) / 2))); }
-  /* (At 1100px the links sit exactly where they do beside the fun/normal switch on wide
-     screens; the switch's room closes bit by bit down to 900px, so nothing jumps.) */
-  .site-nav { gap: clamp(0px, calc(2vw - 18px), 4px); margin-left: auto; margin-right: clamp(0px, calc((100vw - 900px) * .935), 187px); }
-  .site-nav a { white-space: nowrap; padding-inline: clamp(10px, calc(3vw - 17px), 16px); }
-}
 
 @media (max-width: 900px) {
   .site-header { padding-inline: 20px; }
   .site-nav { gap: 0; }
-  .site-nav a { padding-inline: clamp(6px, calc(2vw - 6.4px), 10px); } /* (tighter bit by bit below 820px, so the links never crowd the name) */
+  .site-nav a { padding-inline: 10px; }
   .hero h1 { gap: 12px; }
   .project-grid { gap: 64px 28px; }
   .about-intro { grid-template-columns: 1fr 250px; }
@@ -527,9 +517,9 @@ html:not([data-mode="fun"]) .reveal { opacity: 1; transform: none; transition: n
   .hero-copy > p {
     margin: 24px auto 0;
     max-width: 338px;
-    text-align: center;
-    font-size: 18px;
-    line-height: 1.7;
+    text-align: left;
+    font-size: 20px;
+    line-height: 1.8;
   }
 
   .case-studies {
@@ -559,15 +549,13 @@ html:not([data-mode="fun"]) .reveal { opacity: 1; transform: none; transition: n
 
   .about-intro {
     display: flex;
-    flex-direction: column;
+    flex-direction: column-reverse;
     gap: 53px;
-    align-items: stretch;
   }
 
   .about-photo {
     width: 256px;
     height: 256px;
-    float: none;
     margin: -20px auto 0;
     transform: rotate(-4deg);
   }
@@ -610,22 +598,3 @@ html:not([data-mode="fun"]) .reveal { opacity: 1; transform: none; transition: n
 .site-nav.is-swapping a { opacity: 0; }
 .site-nav.is-swapping .nav-indicator { opacity: 0; transition: opacity .24s ease; }
 .site-nav .nav-indicator.is-jumping { transition: none; }
-html.is-resizing .site-nav, html.is-resizing .site-nav a, html.is-resizing .site-nav .nav-indicator { transition: none !important; }
-
-/* Phones: the case studies and Motion Graphics as a 2 × 2 grid of compact cards, like the
-   web version's four panels: the picture, a small label and a short title. */
-@media (max-width: 700px) {
-  .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 12px; width: min(100% - 36px, 360px); margin-inline: auto; }
-  .project-card { width: auto; margin-inline: 0; }
-  .project-image { height: 214px; border-radius: 18px; }
-  .project-image--drexel, .project-image--brandroom { padding: 14px; }
-  .project-image--glowm { padding: 16px 8px; gap: 4px; }
-  .project-image--glowm img { width: calc((100% - 8px) / 3); height: auto; flex: 0 1 auto; border-radius: 6px; }
-  .project-copy { padding-top: 10px; }
-  .project-type { font-size: 10px; line-height: 1.35; letter-spacing: .06em; }
-  .project-copy h3 { font-size: 18px; line-height: 1.25; }
-  .project-copy h3 span { display: none; }
-  .project-card[href="/glowm/"] h3 { font-size: 0; }
-  .project-card[href="/glowm/"] h3::before { content: "GLOWM"; font-size: 18px; }
-  .project-description, .project-link { display: none; }
-}

@@ -4,7 +4,7 @@
 :root {
   --bg: #f7f6f3;
   --ink: #151515;
-  --grey: #3d3d39;
+  --grey: #62625d;
   --navy: #102b63;
   --purple: #8545bf;
   --line: #d1d5dc;
@@ -28,7 +28,7 @@ ul, ol { padding: 0; list-style: none; }
 .skip-link:focus { top: 16px; }
 
 /* Page column: 896 wide, 186 from the left at 1280 (Figma padding 56 / 198 / 71 / 186) */
-.page { width: min(896px, calc(100vw - 384px)); margin-left: max(186px, calc(50% - 454px)); padding: 56px 0 71px; display: flex; flex-direction: column; gap: 104px; /* (more room between the phases: mentor review) */ }
+.page { width: min(896px, calc(100vw - 384px)); margin-left: max(186px, calc(50% - 454px)); padding: 56px 0 71px; display: flex; flex-direction: column; gap: 67px; }
 .block { display: flex; flex-direction: column; gap: 20px; }
 
 /* Overview */
@@ -47,7 +47,7 @@ h1 { font-size: 41px; font-weight: 800; line-height: 1.16; letter-spacing: -.035
 
 /* Section label: 24px line, 12px gap, 12px bold text */
 .eyebrow { display: flex; align-items: center; gap: 12px; color: var(--grey); font-size: 12px; font-weight: 700; letter-spacing: .06em; line-height: 16px; text-transform: uppercase; }
-.eyebrow::before { content: ""; width: 24px; height: 1px; background: #62625d; }
+.eyebrow::before { content: ""; width: 24px; height: 1px; background: var(--grey); }
 h2 { font-size: 28px; font-weight: 800; line-height: 1.2; letter-spacing: -.03em; }
 .body { color: var(--grey); font-size: 17px; line-height: 1.6; }
 
@@ -241,7 +241,7 @@ h2 { font-size: 28px; font-weight: 800; line-height: 1.2; letter-spacing: -.03em
 
 .chapter-label {
   justify-self: end;
-  color: #41464d;
+  color: #666d78;
   font-size: 14.375px;
   font-weight: 700;
   line-height: 1.5;
