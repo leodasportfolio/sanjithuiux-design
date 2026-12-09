@@ -13,7 +13,7 @@
 
   const wide = window.matchMedia('(min-width: 1101px)');
   const playing = () => root.dataset.mode === 'fun' && wide.matches;
-  const heroPlaying = () => wide.matches; // (the hero is the playground in both modes)
+  const heroPlaying = playing; // (the hero is the playground in Fun mode only, as below the hero)
 
   // ---------- Orange selection box ----------
   // The box around the name can be moved by the word and resized by its eight handles.
@@ -1685,15 +1685,20 @@
     if (carry) root.classList.add('is-switching-mode'); // (the stylesheet's own moves stand down)
     // Release everything loose while the page is still in its current layout, so each
     // piece starts its glide from exactly where it is.
+    if (mode !== 'fun') { sendTileHome(undefined, true); sendAllHome(); }
     root.dataset.mode = mode;
+    root.dataset.hero = mode; // (hero-play.css and wide.css key the playground hero off this)
     syncReset();
-    if (carry && !tile.frame) worldTick(0.001); // (each sticker takes its place on the loop now)
+    if (mode === 'fun' && carry && !tile.frame) worldTick(0.001); // (each sticker takes its place on the loop now)
     if (carry) carryStickers(before);
-    runWorld(); // (the stickers set off on their loop)
+    if (mode === 'fun') runWorld(); // (the stickers set off on their loop)
     modeSwitch.setAttribute('aria-checked', String(mode === 'fun'));
     if (!announce) return;
     try { window.localStorage.setItem('hero-mode', mode); } catch (error) { /* storage is optional */ }
     root.classList.remove('is-fresh');
+    copy.classList.remove('is-switching');
+    void copy.offsetWidth;
+    copy.classList.add('is-switching'); // (the hero copy sharpens in from a blur, as golden 1 did)
   };
 
   // Reset: he glides home looking relieved and is his calm self again, the stickers
@@ -1735,8 +1740,12 @@
     setMode(next, true);
   });
 
+  copy.addEventListener('animationend', (event) => {
+    if (event.animationName === 'copy-sharpen' && event.target.tagName === 'P') copy.classList.remove('is-switching');
+  });
+
   setMode(root.dataset.mode === 'fun' ? 'fun' : 'normal', false);
-  if (!calm.matches) {
+  if (root.dataset.mode === 'fun' && !calm.matches) {
     root.classList.add('is-fresh');
     window.setTimeout(() => root.classList.remove('is-fresh'), 3200);
   }
