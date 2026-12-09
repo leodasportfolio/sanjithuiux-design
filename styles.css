@@ -67,7 +67,7 @@ button { font: inherit; }
   color: #fff;
 }
 
-.skip-link:focus { transform: translateY(0); }
+.skip-link:focus-visible { transform: translateY(0); } /* (keyboard users only: it stays hidden for a click or a focus the browser restores) */
 
 .site-header {
   position: fixed;

@@ -399,20 +399,9 @@
     if (clock.tk !== want || clock.dockUp !== clock.dockWant || clock.mc !== clock.mcWant || clock.t !== clock.tWant || now < clock.pressAt + PRESS || (settled && now < clock.settledAt + 1200) || (clock.home ? clock.trip > 80 : q > 0 && clock.trip < (clock.open ? CLICK + AWAY : CLICK))) run();
   };
 
-  cards.forEach((card) => card.addEventListener('click', (event) => {
-    if (event.target.closest('.project-link')) { try { window.sessionStorage.setItem('stack-from', card.getAttribute('href')); } catch (error) { /* storage is optional */ } return; } // (the button goes inside; remembered for the way back)
-    if (!active()) return;
-    event.preventDefault(); // (the folder itself never goes inside, the front one included: only its button does)
-    if (card === cards[2]) return; // (the front folder is open already: nothing to lift)
-    if (!grid.classList.contains('is-rest')) return;
-    const wasUp = card.classList.contains('is-up');
-    lower();
-    if (wasUp) return;
-    // The demo: a lower folder rises one step over the one above it; the top folder stays and
-    // the others slide down out of its way.
-    card.classList.add('is-up');
-    if (card === cards[0]) cards.slice(1).forEach((c) => c.classList.add('is-down'));
-    if (card === cards[1]) cards[2].classList.add('is-down');  // room to read the middle one
+  // A folder, anywhere on it, goes inside (its button included); remembered for the way back.
+  cards.forEach((card) => card.addEventListener('click', () => {
+    try { window.sessionStorage.setItem('stack-from', card.getAttribute('href')); } catch (error) { /* storage is optional */ }
   }));
 
   let frame = 0;
