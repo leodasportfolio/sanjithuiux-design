@@ -459,3 +459,30 @@ a:focus-visible, input:focus-visible, summary:focus-visible { outline-color: #31
   .inner { width: 100%; }
   .case-study-page .hero { padding-top: 0; }
 }
+
+/* Before/after slider: same box and phone sizes as .evidence-panel / .evidence-phone */
+.evidence-panel--compare { overflow: hidden; }
+.compare { box-sizing: border-box; position: relative; width: 210px; max-width: 100%; padding: 5px; border: 1px solid #555b61; border-radius: 23px; background: #16181c; box-shadow: 0 3px 8px #00000012; }
+.compare-stage { position: relative; overflow: hidden; border-radius: 17px; aspect-ratio: 390 / 844; touch-action: none; }
+.compare-stage img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; }
+.compare-new { background: #fff; clip-path: inset(0 0 0 var(--pos)); }
+.compare--crop { width: 390px; border-bottom: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.compare--crop .compare-stage { aspect-ratio: 390 / 330; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.compare--crop .compare-stage img { bottom: auto; height: auto; aspect-ratio: 390 / 844; }
+.compare-line { position: absolute; top: -16px; bottom: -16px; left: calc(5px + (100% - 10px) * var(--f)); width: 2px; margin-left: -1px; border-radius: 2px; background: #16181c; pointer-events: none; }
+.compare-handle { position: absolute; top: 50%; left: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; box-sizing: border-box; border: 2px solid #16181c; border-radius: 50%; background: #fff; box-shadow: 0 2px 8px #0004; display: grid; place-items: center; font-size: 15px; font-weight: 800; color: #1c1c1c; }
+/* each tag is clipped with its own screen */
+.compare-tags { position: absolute; inset: 0; pointer-events: none; }
+.compare-tags--old { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.compare-tags--new { clip-path: inset(0 0 0 var(--pos)); }
+.compare-tag { position: absolute; bottom: 12px; padding: 3px 9px; border-radius: 6px; background: #000000b3; color: #fff; font-size: 12px; font-weight: 700; line-height: 1.4; }
+.compare-tag--old { left: 12px; }
+.compare-tag--new { right: 12px; }
+/* invisible range: drag anywhere, arrow keys work; reaches a little past the phone */
+.compare-range { position: absolute; top: 5px; left: calc(5px - (100% - 10px) * 0.12); width: calc((100% - 10px) * 1.24); height: calc(100% - 10px); margin: 0; opacity: 0; cursor: ew-resize; }
+.compare:has(.compare-range:focus-visible) .compare-handle { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+@media (max-width: 560px) {
+  .compare { width: 190px; border-radius: 22px; }
+  .compare-stage { border-radius: 16px; }
+  .compare--crop { width: 390px; }
+}

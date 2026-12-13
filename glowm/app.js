@@ -11,3 +11,4 @@ search.addEventListener('input',()=>{
   document.querySelector('#search-status').textContent=query?(visible?`${visible} matching reference${visible===1?'':'s'}`:'No matches. Try a paper title or website name.'):'';
 });
 if(location.hash==='#references')references.open=true;
+document.querySelectorAll('.compare-range').forEach(r=>{const box=r.closest('.compare');r.addEventListener('input',()=>{box.style.setProperty('--pos',Math.min(100,Math.max(0,r.value))+'%');box.style.setProperty('--f',r.value/100);});});
