@@ -501,7 +501,7 @@ html:not([data-mode="fun"]) .reveal { opacity: 1; transform: none; transition: n
   }
 
   .site-nav.is-open { transform: translateY(0); opacity: 1; pointer-events: auto; }
-  .site-nav a { padding: 12px 10px; font-family: "Bricolage Grotesque", sans-serif; font-size: 22px; }
+  .site-nav a { padding: 12px 10px; font-family: "Bricolage Grotesque", sans-serif; font-size: min(22px, 5.2vw); white-space: nowrap; } /* (each link on one line, the long one included) */
 
   .page-panel { width: calc(100% - 40px); }
 
