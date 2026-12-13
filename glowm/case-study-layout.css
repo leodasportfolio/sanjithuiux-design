@@ -486,3 +486,7 @@ a:focus-visible, input:focus-visible, summary:focus-visible { outline-color: #31
   .compare-stage { border-radius: 16px; }
   .compare--crop { width: 390px; }
 }
+
+/* hero shows the GLOWM logo; capped at the 300px source width */
+.hero-visual--logo { display: grid; place-items: center; }
+.hero-logo { display: block; width: min(300px, 60%); height: auto; mix-blend-mode: multiply; }
