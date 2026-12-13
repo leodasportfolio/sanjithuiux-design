@@ -636,3 +636,7 @@ html.is-resizing .site-nav, html.is-resizing .site-nav a, html.is-resizing .site
 /* GLOWM card: logo instead of phone screens; never wider than the 300px source */
 .project-image--glowm.project-image--glowm-logo { padding: 32px; }
 .project-image--glowm.project-image--glowm-logo img { width: min(300px, 70%); height: auto; flex: 0 1 auto; border-radius: 0; box-shadow: none; mix-blend-mode: multiply; }
+@media (max-width: 700px) {
+  .project-image--glowm.project-image--glowm-logo { padding: 12px; }
+  .project-image--glowm.project-image--glowm-logo img { width: 92%; }
+}
